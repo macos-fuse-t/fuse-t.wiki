@@ -32,6 +32,9 @@ Some of the FUSE features are not supported at the moment
 * READDIR call should return all results in the first pass. This limitation hopefully should be dropped for the next release
 * Caching of attributes is done by the NFS client. Currently the caching attributes returned by the filesystem implementation are ignored.
 
-
-
-
+## FAQ
+* **How to to uninstall FUSE-T**\
+  Run _sudo "/Library/Application Support/fuse-t/uninstall.sh"_
+* **What happens after I install it?**\
+  Actually not much: it's useless for an end user unless you install another package that depends on it such as SSHFS. FUSE-T package is intended for developers wishing to implements their own FUSE based file system. It provides necessary header files, libraries and the runtime. That's it.
+  
