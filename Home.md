@@ -13,6 +13,7 @@ Take a look at [examples](https://github.com/macos-fuse-t/libfuse/tree/master/ex
 The following mount options are supported at this moment:
 * -r: Mount a read-only filesystem. Usage: **[exec] -r <mountpoint>** or **[exec] -o,ro <mountpoint>**
 * -volname:  Name a volume in Finder. Usage: **[exec] -o,volname=somename <mountpoint>**
+* -nonamedattr: Disable named attributes on the mounted volume. Usage: **[exec] -o,nonamedattr <mountpoint>**
 
 Additional options:
 * **-d**: Debug mode. Usage: **[exec] -d <mountpoint>**. The NFS sever will write debug logs to <home>/Application Support/Logs/fuse-t folder
