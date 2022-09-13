@@ -21,7 +21,7 @@ Additional options:
 
 ## Unsupported features
 Some of the FUSE features are not supported at the moment
-* Locks: Work in progress
+* Locks: ~~Work in progress~~ All types of file locks (flock, lockf, fcntl) are supported natively by macOS but currently bypassing FUSE calls
 * Notifications: Work in progress
 * IOCTL call
 * BMAP call
