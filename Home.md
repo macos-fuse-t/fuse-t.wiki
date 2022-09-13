@@ -43,4 +43,5 @@ Some of the FUSE features are not supported at the moment
 - [sshfs](https://github.com/macos-fuse-t/sshfs)
 - [apfs-fuse](https://github.com/macos-fuse-t/apfs-fuse)
 - [fuse-zip](https://github.com/macos-fuse-t/fuse-zip)
+- [libfuse examples](https://github.com/macos-fuse-t/libfuse/example)
   
