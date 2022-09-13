@@ -38,4 +38,9 @@ Some of the FUSE features are not supported at the moment
   Run _sudo "/Library/Application Support/fuse-t/uninstall.sh"_
 * **What happens after I install it?**\
   Actually not much: it's useless for an end user unless you install another package that depends on it such as SSHFS. FUSE-T package is intended for developers wishing to implements their own FUSE based file system. It provides necessary header files, libraries and the runtime. That's it.
+
+## Sample filesystems
+- [sshfs](https://github.com/macos-fuse-t/sshfs)
+- [apfs-fuse](https://github.com/macos-fuse-t/apfs-fuse)
+- [fuse-zip](https://github.com/macos-fuse-t/fuse-zip)
   
