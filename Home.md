@@ -7,7 +7,10 @@ The installation package copies the following files to your system:
 * NFS server and support files in **/Library/Application Support/fuse-t**
 
 # Getting started
-Take a look at [examples](https://github.com/macos-fuse-t/libfuse/tree/master/example) provided by libfuse. It contains samples of working filesystems. In particular take a look at fusexmp_fh which implements a mirror filesystem.
+Take a look at [examples](https://github.com/macos-fuse-t/libfuse/tree/master/example) provided by libfuse. It contains samples of working filesystems. In particular take a look at fusexmp_fh which implements a mirror filesystem.\
+Compilation settings to change or add:\
+CXX flags: ```-I/usr/local/include/fuse```\
+LDD flags: ```-L/usr/local/lib -lfuse-t```
 
 ## Supported mount options
 The following mount options are supported at this moment:
@@ -38,6 +41,8 @@ Some of the FUSE features are not supported at the moment
   Run _sudo "/Library/Application Support/fuse-t/uninstall.sh"_
 * **What happens after I install it?**\
   Actually not much: it's useless for an end user unless you install another package that depends on it such as SSHFS. FUSE-T package is intended for developers wishing to implements their own FUSE based file system. It provides necessary header files, libraries and the runtime. That's it.
+* **You claim in your README that fuse-t is a "Drop-in replacement for 'macfuse' (https://osxfuse.github.io/)", but my precompiled binary doesn't work after installing FUSE-T runtime**\
+  FUSE-T installation package doesn't overwrite macfuse shared library. You still have an option to manually overwrite macfuse library with libfuse-t.dylib in /usr/local/lib but the preferred way is to recompile your package and point it to libfuse-t.dylib
 
 ## Sample filesystems
 - [sshfs](https://github.com/macos-fuse-t/sshfs)
