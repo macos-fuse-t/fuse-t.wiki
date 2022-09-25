@@ -35,6 +35,7 @@ Some of the FUSE features are not supported at the moment
 * A call sequence might look very different from the original osxfuse. It shouldn't cause issues unless the filesystem implementation is buggy.
 * READDIR call should return all results in the first pass. This limitation hopefully should be dropped for the next release
 * Caching of attributes is done by the NFS client. Currently the caching attributes returned by the filesystem implementation are ignored.
+* File access time and modification time cannot be set separately as it seems to be a issue with the macos NFS client which modifies both at the same time. Can be reproduced with 'touch -m' and 'touch -a' commands
 
 ## FAQ
 * **How to to uninstall FUSE-T**\
