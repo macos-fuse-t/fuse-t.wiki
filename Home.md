@@ -29,7 +29,7 @@ Some of the FUSE features are not supported at the moment
 * IOCTL call
 * BMAP call
 * FALLOCATE call
-* ACCESS and STATFS calls: there's no clear mapping between NFS and FUSE functions, therefore those are uncalled 
+* ACCESS call: unused
 
 ## Caveats
 * A call sequence might look very different from the original osxfuse. It shouldn't cause issues unless the filesystem implementation is buggy.
