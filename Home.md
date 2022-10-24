@@ -14,11 +14,11 @@ LDD flags: ```-L/usr/local/lib -lfuse-t```
 
 ## Supported mount options
 The following mount options are supported at this moment:
-* -r: Mount a read-only filesystem. Usage: **[exec] -r <mountpoint>** or **[exec] -o,ro <mountpoint>**
-* -volname:  Name a volume in Finder. Usage: **[exec] -o,volname=somename <mountpoint>**
-* -nonamedattr: Disable named attributes on the mounted volume. Usage: **[exec] -o,nonamedattr <mountpoint>**
-* -noattrcache: Disable attribute caching. Usage: **[exec] -o,noattrcache <mountpoint>**
-* -rwsize=<value>: Set read and write data sizes, value should be a power of two (default is 32768). Usage: **[exec] -o,rwsize=64536 <mountpoint>**
+* -r: Mount a read-only filesystem. Usage: **[exec] -r <mountpoint>** or **[exec] -o ro <mountpoint>**
+* -volname:  Name a volume in Finder. Usage: **[exec] -o volname=somename <mountpoint>**
+* -nonamedattr: Disable named attributes on the mounted volume. Usage: **[exec] -o nonamedattr <mountpoint>**
+* -noattrcache: Disable attribute caching. Usage: **[exec] -o noattrcache <mountpoint>**
+* -rwsize=<value>: Set read and write data sizes, value should be a power of two (default is 32768). Usage: **[exec] -o rwsize=64536 <mountpoint>**
 
 Additional options:
 * **-d**: Debug mode. Usage: **[exec] -d <mountpoint>**. The NFS sever will write debug logs to <home>/Application Support/Logs/fuse-t folder
