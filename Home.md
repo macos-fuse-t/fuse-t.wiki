@@ -17,7 +17,7 @@ Allows embedding fuse into macOS apps without the need to install the fuse-t pac
 It's located in /Library/Frameworks/fuse-t.framework\
 To use: ```#include <fuse-t/fuse-t.h>```
 
-## Supported mount options
+# Supported mount options
 The following mount options are supported at this moment:
 * -r: Mount a read-only filesystem. Usage: **[exec] -r <mountpoint>** or **[exec] -o ro <mountpoint>**
 * -volname:  Name a volume in Finder. Usage: **[exec] -o volname=somename <mountpoint>**
@@ -29,7 +29,7 @@ Additional options:
 * **-d**: Debug mode. Usage: **[exec] -d <mountpoint>**. The NFS sever will write debug logs to <home>/Application Support/Logs/fuse-t folder
 * **-l**: Set NFS listen address instead of a default one. Usage: **[exec] -l 0:1234 <mountpoint>**. Pay attention that this might expose the NFS server to external connectivity and currently there's no authentication implemented.
 
-## Unsupported features
+# Unsupported features
 Some of the FUSE features are not supported at the moment
 * Locks: ~~Work in progress~~ All types of file locks (flock, lockf, fcntl) are supported natively by macOS but currently bypassing FUSE calls
 * Notifications: Work in progress
@@ -38,13 +38,13 @@ Some of the FUSE features are not supported at the moment
 * FALLOCATE call
 * ACCESS call: unused
 
-## Caveats
+# Caveats
 * A call sequence might look very different from the original osxfuse. It shouldn't cause issues unless the filesystem implementation is buggy.
 * READDIR call should return all results in the first pass. This limitation hopefully should be dropped for the next release
 * Caching of attributes is done by the NFS client. Currently the caching attributes returned by the filesystem implementation are ignored.
 * File access and modification times cannot be set separately as it seems to be an issue with the NFS client which always modifies both. Can be reproduced with 'touch -m' and 'touch -a' commands
 
-## FAQ
+# FAQ
 * **How to uninstall FUSE-T**\
   Run _sudo "/Library/Application Support/fuse-t/uninstall.sh"_
 * **What happens after I install it?**\
@@ -52,7 +52,7 @@ Some of the FUSE features are not supported at the moment
 * **You claim in your README that fuse-t is a "Drop-in replacement for 'macfuse' (https://osxfuse.github.io/)", but my precompiled binary doesn't work after installing FUSE-T runtime**\
   FUSE-T installation package doesn't overwrite macfuse shared library. You still have an option to manually overwrite macfuse library with libfuse-t.dylib in /usr/local/lib but the preferred way is to recompile your package and point it to libfuse-t.dylib
 
-## Sample filesystems
+# Sample filesystems
 - [sshfs](https://github.com/macos-fuse-t/sshfs)
 - [apfs-fuse](https://github.com/macos-fuse-t/apfs-fuse)
 - [fuse-zip](https://github.com/macos-fuse-t/fuse-zip)
