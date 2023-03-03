@@ -12,6 +12,11 @@ Compilation settings to change or add:\
 CXX flags: ```-I/usr/local/include/fuse```\
 LDD flags: ```-L/usr/local/lib -lfuse-t```
 
+# Experimental fuse-t framework
+Allows embedding fuse into macOS apps without the need to install the fuse-t package.\
+It's located in /Library/Frameworks/fuse-t.framework\
+To use: ```#include <fuse-t/fuse-t.h>```
+
 ## Supported mount options
 The following mount options are supported at this moment:
 * -r: Mount a read-only filesystem. Usage: **[exec] -r <mountpoint>** or **[exec] -o ro <mountpoint>**
@@ -40,7 +45,7 @@ Some of the FUSE features are not supported at the moment
 * File access and modification times cannot be set separately as it seems to be an issue with the NFS client which always modifies both. Can be reproduced with 'touch -m' and 'touch -a' commands
 
 ## FAQ
-* **How to to uninstall FUSE-T**\
+* **How to uninstall FUSE-T**\
   Run _sudo "/Library/Application Support/fuse-t/uninstall.sh"_
 * **What happens after I install it?**\
   Actually not much: it's useless for an end user unless you install another package that depends on it such as SSHFS. FUSE-T package is intended for developers wishing to implements their own FUSE based file system. It provides necessary header files, libraries and the runtime. That's it.
