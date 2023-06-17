@@ -51,7 +51,7 @@ Some of the FUSE features are not supported at the moment
   Actually not much: it's useless for an end user unless you install another package that depends on it such as SSHFS. FUSE-T package is intended for developers wishing to implements their own FUSE based file system. It provides necessary header files, libraries and the runtime. That's it.
 * **You claim in your README that fuse-t is a "Drop-in replacement for 'macfuse' (https://osxfuse.github.io/)", but my precompiled binary doesn't work after installing FUSE-T runtime**\
   FUSE-T installation package doesn't overwrite macfuse shared library. You still have an option to manually overwrite macfuse library with libfuse-t.dylib in /usr/local/lib but the preferred way is to recompile your package and point it to libfuse-t.dylib
-* **A FUSE-T mount point is visible in the Finder as ”localhost”. How can it be hidden/removed?
+* **A FUSE-T mount point is visible in the Finder as ”localhost”. How can it be hidden/removed?**\
   Create a hidden or temporary folder. For example "~/.hidden". It won't appear in Finder by default.
 
 # Sample filesystems
