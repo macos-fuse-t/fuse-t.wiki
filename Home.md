@@ -43,6 +43,8 @@ Some of the FUSE features are not supported at the moment
 * BMAP call
 * FALLOCATE call
 * ACCESS call: unused
+* Volume icons (There's no macOS support for setting a volume icon for a network drive)
+
 
 # Caveats
 * A call sequence might look very different from the original osxfuse. It shouldn't cause issues unless the filesystem implementation is buggy.
