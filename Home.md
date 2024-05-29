@@ -32,7 +32,7 @@ The following mount options are supported at this moment:
 
 
 Additional options:
-* **-d**: Debug mode. Usage: `[exec] -d [mountpoint]`. The NFS sever will write debug logs to `~/Application Support/Logs/fuse-t` folder
+* **-d**: Debug mode. Usage: `[exec] -d [mountpoint]`. The NFS sever will write debug logs to `~/Library/Logs/fuse-t` folder
 * **-l**: Set NFS listen address instead of a default one. Usage: `[exec] -l 0:1234 [mountpoint]`. Pay attention that this might expose the NFS server to external connectivity and currently there's no authentication implemented.
 
 # Unsupported features
