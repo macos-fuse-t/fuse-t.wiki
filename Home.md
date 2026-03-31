@@ -29,7 +29,7 @@ The following mount options are supported at this moment:
 * -nfc: Use NFC unicode encoding for file names. Usage: `[exec] -o nfc [mountpoint]`
 * -nomtime: Don't change modify time on setattr call. This is a workaround for Finder Preview changing file modify time. Usage: `[exec] -o nomtime`
 * -location: Customize the name of the root folder for fuse-t mounts in Finder from `localhost`. You need to edit /etc/hosts and add your own alias to 127.0.0.1. After this: `[exec] -o location=[alias]`
-* -backend=[smb|nfs]: Set a backend which can be either NFS of SMB. The default is NFS.
+* -backend=[smb|nfs|fskit]: Set a backend which can be either NFS, SMB or FSKit. The default is NFS.
 
 
 Additional options:
