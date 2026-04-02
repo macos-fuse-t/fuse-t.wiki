@@ -4,7 +4,7 @@ In general, the code that worked with [osxfuse](https://osxfuse.github.io/) shou
 The installation package copies the following files to your system:
 * FUSE include headers in `/usr/local/include/fuse`
 * FUSE dynamic and static library in `/usr/local/include/lib`: `libfuse-t.dylib` and `libfuse-t.a`
-* NFS server and support files in `/Library/Application Support/fuse-t`
+* Server backends and support files in `/Library/Application Support/fuse-t`
 
 # Getting started
 Take a look at [examples](`https://github.com/macos-fuse-t/libfuse/tree/master/example`) provided by libfuse. It contains samples of working filesystems. In particular take a look at fusexmp_fh which implements a mirror filesystem.\
@@ -39,7 +39,7 @@ Additional options:
 # Unsupported features
 Some of the FUSE features are not supported at the moment
 * Locks: ~~Work in progress~~ All types of file locks (flock, lockf, fcntl) are supported natively by macOS but currently bypassing FUSE calls
-* Notifications: Work in progress
+* Notifications: Works for SMB backend, unsupported for NFS and FSKit
 * IOCTL call
 * BMAP call
 * FALLOCATE call
@@ -49,9 +49,8 @@ Some of the FUSE features are not supported at the moment
 
 # Caveats
 * A call sequence might look very different from the original osxfuse. It shouldn't cause issues unless the filesystem implementation is buggy.
-* READDIR call should return all results in the first pass. This limitation hopefully should be dropped for the next release
-* Caching of attributes is done by the NFS client. Currently the caching attributes returned by the filesystem implementation are ignored.
-* File access and modification times cannot be set separately as it seems to be an issue with the NFS client which always modifies both. Can be reproduced with 'touch -m' and 'touch -a' commands
+* Caching of attributes is done by the client. Currently the caching attributes returned by the filesystem implementation are ignored.
+* File access and modification times cannot be set separately as it seems to be an issue with the NFS/SMB clients that always modify both. Can be reproduced with 'touch -m' and 'touch -a' commands
 
 # FAQ
 * **How to uninstall FUSE-T**\
@@ -61,7 +60,7 @@ Some of the FUSE features are not supported at the moment
 * **You claim in your README that fuse-t is a "Drop-in replacement for 'macfuse' (https://osxfuse.github.io/)", but my precompiled binary doesn't work after installing FUSE-T runtime**\
   FUSE-T installation package doesn't overwrite macfuse shared library. You still have an option to manually overwrite macfuse library with `libfuse-t.dylib` in /usr/local/lib but the preferred way is to recompile your package and point it to `libfuse-t.dylib`
 * **A FUSE-T mount point is visible in the Finder as ”localhost”. How can it be hidden/removed?**\
-  Create a hidden or temporary folder. For example "~/.hidden". It won't appear in Finder by default.
+  Create a hidden or temporary folder. For example "~/.hidden" or use `-o nobrowse` option. It won't appear in Finder by default.
 
 # Sample filesystems
 - [sshfs](https://github.com/macos-fuse-t/sshfs)
